@@ -1,0 +1,375 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<title>Luxury Cars Experience</title>
+</head>
+
+<body>
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Cars Experience</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#0a0a0a;
+color:white;
+}
+
+/* HEADER */
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,0.85);
+padding:15px;
+text-align:center;
+font-size:22px;
+z-index:1000;
+}
+
+/* MENU */
+nav{
+position:fixed;
+top:60px;
+width:100%;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+background:rgba(0,0,0,0.75);
+z-index:999;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:10px 12px;
+cursor:pointer;
+}
+
+nav button:hover{
+color:gold;
+}
+
+/* TABS */
+.tab{
+display:none;
+padding:120px 30px 40px;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+background:url('imagens/fundotop.jpg') center/cover no-repeat;
+}
+
+.hero-overlay{
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:55px;
+color:gold;
+}
+
+.hero p{
+color:#ddd;
+}
+
+.btn{
+margin-top:20px;
+padding:12px 20px;
+background:gold;
+border:none;
+cursor:pointer;
+font-weight:bold;
+border-radius:30px;
+}
+
+/* CARD */
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+margin-top:20px;
+border-radius:15px;
+}
+
+/* MODELOS */
+.model{
+cursor:pointer;
+margin:6px 0;
+color:#ddd;
+}
+
+.model:hover{
+color:gold;
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal img{
+width:80%;
+max-width:500px;
+border-radius:10px;
+}
+
+#info{
+margin-top:15px;
+background:rgba(255,255,255,0.05);
+padding:15px;
+border-radius:10px;
+}
+
+/* IMG */
+img{
+width:100%;
+margin-top:15px;
+border-radius:10px;
+}
+</style>
+
+<script>
+function openTab(id){
+document.querySelectorAll(".tab").forEach(t=>t.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function openCar(model){
+
+const cars = {
+
+// BMW
+bmw1:{img:"imagens/bmw1.png",hp:"258 cv",peso:"1550 kg",zero:"5.8s",torque:"400 Nm",preco:"50.000€"},
+bmw2:{img:"imagens/bmw2.png",hp:"333 cv",peso:"1700 kg",zero:"5.2s",torque:"450 Nm",preco:"65.000€"},
+bmw3:{img:"imagens/bmw3.png",hp:"340 cv",peso:"2100 kg",zero:"5.5s",torque:"450 Nm",preco:"80.000€"},
+bmw4:{img:"imagens/bmw4.png",hp:"510 cv",peso:"1725 kg",zero:"3.9s",torque:"650 Nm",preco:"95.000€"},
+
+// MERCEDES
+mercedes1:{img:"imagens/mercedes1.png",hp:"163 cv",peso:"1400 kg",zero:"8.2s",torque:"250 Nm",preco:"40.000€"},
+mercedes2:{img:"imagens/mercedes2.png",hp:"204 cv",peso:"1550 kg",zero:"7.1s",torque:"300 Nm",preco:"50.000€"},
+mercedes3:{img:"imagens/mercedes3.png",hp:"258 cv",peso:"1700 kg",zero:"6.2s",torque:"370 Nm",preco:"60.000€"},
+mercedes4:{img:"imagens/mercedes4.png",hp:"585 cv",peso:"2500 kg",zero:"4.5s",torque:"850 Nm",preco:"150.000€"},
+
+// AUDI
+audi1:{img:"imagens/audi1.png",hp:"150 cv",peso:"1350 kg",zero:"8.4s",torque:"250 Nm",preco:"35.000€"},
+audi2:{img:"imagens/audi2.png",hp:"265 cv",peso:"1650 kg",zero:"5.5s",torque:"370 Nm",preco:"55.000€"},
+audi3:{img:"imagens/audi3.png",hp:"340 cv",peso:"2100 kg",zero:"5.9s",torque:"500 Nm",preco:"75.000€"},
+audi4:{img:"imagens/audi4.png",hp:"620 cv",peso:"1600 kg",zero:"3.1s",torque:"580 Nm",preco:"200.000€"},
+
+// PORSCHE
+porsche1:{img:"imagens/porche1.png",hp:"385 cv",peso:"1500 kg",zero:"4.2s",torque:"450 Nm",preco:"120.000€"},
+porsche2:{img:"imagens/porche2.png",hp:"340 cv",peso:"2100 kg",zero:"6.0s",torque:"450 Nm",preco:"90.000€"},
+porsche3:{img:"imagens/porche3.png",hp:"330 cv",peso:"1900 kg",zero:"5.6s",torque:"450 Nm",preco:"100.000€"},
+porsche4:{img:"imagens/porche4.png",hp:"680 cv",peso:"2200 kg",zero:"3.2s",torque:"850 Nm",preco:"180.000€"},
+
+// FERRARI
+ferrari1:{img:"imagens/ferrari1.png",hp:"620 cv",peso:"1570 kg",zero:"3.4s",torque:"760 Nm",preco:"220.000€"},
+ferrari2:{img:"imagens/ferrari2.png",hp:"720 cv",peso:"1435 kg",zero:"2.9s",torque:"770 Nm",preco:"280.000€"},
+ferrari3:{img:"imagens/ferrari3.png",hp:"830 cv",peso:"1470 kg",zero:"2.9s",torque:"740 Nm",preco:"300.000€"},
+ferrari4:{img:"imagens/ferrari4.png",hp:"1000 cv",peso:"1570 kg",zero:"2.5s",torque:"800 Nm",preco:"450.000€"},
+
+// LAMBORGHINI
+lamborghini1:{img:"imagens/lambo1.png",hp:"610 cv",peso:"1420 kg",zero:"3.2s",torque:"560 Nm",preco:"250.000€"},
+lamborghini2:{img:"imagens/lambo2.png",hp:"770 cv",peso:"1575 kg",zero:"2.8s",torque:"720 Nm",preco:"350.000€"},
+lamborghini3:{img:"imagens/lambo3.png",hp:"650 cv",peso:"2200 kg",zero:"3.6s",torque:"850 Nm",preco:"300.000€"},
+lamborghini4:{img:"imagens/lambo4.png",hp:"1015 cv",peso:"1770 kg",zero:"2.5s",torque:"1000 Nm",preco:"500.000€"},
+
+// ROLLS ROYCE
+rolls1:{img:"imagens/rolls1.png",hp:"563 cv",peso:"2600 kg",zero:"5.3s",torque:"900 Nm",preco:"450.000€"},
+rolls2:{img:"imagens/rolls2.png",hp:"571 cv",peso:"2500 kg",zero:"4.8s",torque:"850 Nm",preco:"350.000€"},
+rolls3:{img:"imagens/rolls3.png",hp:"600 cv",peso:"2700 kg",zero:"5.0s",torque:"900 Nm",preco:"400.000€"},
+rolls4:{img:"imagens/rolls4.png",hp:"632 cv",peso:"2400 kg",zero:"4.5s",torque:"870 Nm",preco:"380.000€"}
+
+};
+
+let car = cars[model];
+
+document.getElementById("modal").style.display="flex";
+document.getElementById("modalImg").src = car.img;
+
+document.getElementById("info").innerHTML = `
+<b>Cavalagem:</b> ${car.hp}<br>
+<b>Peso:</b> ${car.peso}<br>
+<b>0-100 km/h:</b> ${car.zero}<br>
+<b>Torque:</b> ${car.torque}<br>
+<b>Preço:</b> ${car.preco}
+`;
+}
+</script>
+
+</head>
+
+<body onload="openTab('home')">
+
+<header>Luxury Cars Experience</header>
+
+<nav>
+<button onclick="openTab('home')">Início</button>
+<button onclick="openTab('bmw')">BMW</button>
+<button onclick="openTab('mercedes')">Mercedes</button>
+<button onclick="openTab('audi')">Audi</button>
+<button onclick="openTab('porsche')">Porsche</button>
+<button onclick="openTab('ferrari')">Ferrari</button>
+<button onclick="openTab('lamborghini')">Lamborghini</button>
+<button onclick="openTab('rolls')">Rolls Royce</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="tab">
+<div class="hero">
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<h1>Luxury Cars Experience</h1>
+<p>Explora os carros mais exclusivos do mundo</p>
+<button class="btn" onclick="openTab('bmw')">Explorar</button>
+<table width="1200" border="0" align="center">
+  <tr>
+    <th height="45" scope="col">&nbsp;</th>
+  </tr>
+</table>
+<table width="1200" border="0" align="center">
+  <tr>
+    <th scope="col"><iframe width="560" height="315" src="https://www.youtube.com/embed/zuwOfXU4iPo?si=HWZit1a55W3MHObI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></th>
+  </tr>
+</table>
+<table width="1200" border="0" align="center">
+  <tr>
+    <th scope="col"><iframe width="560" height="315" src="https://www.youtube.com/embed/IEQkph1dmmo?si=TXIZja6wO7IqE5fC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>&nbsp;</th>
+  </tr>
+</table>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</div>
+</div>
+</div>
+
+<!-- BMW -->
+<div id="bmw" class="tab">
+<h2>BMW</h2>
+<img src="imagens/bmw.png" width="1248" height="1109" />
+<div class="card">
+<div class="model" onclick="openCar('bmw1')">Série 3</div>
+<div class="model" onclick="openCar('bmw2')">Série 5</div>
+<div class="model" onclick="openCar('bmw3')">X5</div>
+<div class="model" onclick="openCar('bmw4')">M4</div>
+</div>
+</div>
+
+<!-- MERCEDES -->
+<div id="mercedes" class="tab">
+<h2>Mercedes</h2>
+<img src="imagens/meca.png" width="2048" height="1150" />
+<div class="card">
+<div class="model" onclick="openCar('mercedes1')">A-Class</div>
+<div class="model" onclick="openCar('mercedes2')">C-Class</div>
+<div class="model" onclick="openCar('mercedes3')">E-Class</div>
+<div class="model" onclick="openCar('mercedes4')">G-Class</div>
+</div>
+</div>
+
+<!-- AUDI -->
+<div id="audi" class="tab">
+<h2>Audi</h2>
+<img src="imagens/audi7.png" width="1280" height="898" />
+<div class="card">
+<div class="model" onclick="openCar('audi1')">A3</div>
+<div class="model" onclick="openCar('audi2')">A6</div>
+<div class="model" onclick="openCar('audi3')">Q7</div>
+<div class="model" onclick="openCar('audi4')">R8</div>
+</div>
+</div>
+
+<!-- PORSCHE -->
+<div id="porsche" class="tab">
+<h2>Porsche</h2>
+<img src="imagens/porchegt3.png" width="1443" height="1038" />
+<div class="card">
+<div class="model" onclick="openCar('porsche1')">911</div>
+<div class="model" onclick="openCar('porsche2')">Cayenne</div>
+<div class="model" onclick="openCar('porsche3')">Panamera</div>
+<div class="model" onclick="openCar('porsche4')">Taycan</div>
+</div>
+</div>
+
+<!-- FERRARI -->
+<div id="ferrari" class="tab">
+<h2>Ferrari</h2>
+<p><img src="imagens/ferrari.png" width="807" height="927" /></p>
+<div class="card">
+<div class="model" onclick="openCar('ferrari1')">Roma</div>
+<div class="model" onclick="openCar('ferrari2')">F8 Tributo</div>
+<div class="model" onclick="openCar('ferrari3')">296 GTB</div>
+<div class="model" onclick="openCar('ferrari4')">SF90</div>
+</div>
+</div>
+
+<!-- LAMBORGHINI -->
+<div id="lamborghini" class="tab">
+<h2>Lamborghini</h2>
+<img src="imagens/lambo.png" width="1220" height="736" />
+<div class="card">
+<div class="model" onclick="openCar('lamborghini1')">Huracán</div>
+<div class="model" onclick="openCar('lamborghini2')">Aventador</div>
+<div class="model" onclick="openCar('lamborghini3')">Urus</div>
+<div class="model" onclick="openCar('lamborghini4')">Revuelto</div>
+</div>
+</div>
+
+<!-- ROLLS ROYCE -->
+<div id="rolls" class="tab">
+<h2>Rolls-Royce</h2>
+<img src="imagens/rolls.png" width="639" height="958" />
+<div class="card">
+<div class="model" onclick="openCar('rolls1')">Phantom</div>
+<div class="model" onclick="openCar('rolls2')">Ghost</div>
+<div class="model" onclick="openCar('rolls3')">Cullinan</div>
+<div class="model" onclick="openCar('rolls4')">Wraith</div>
+</div>
+</div>
+
+<!-- MODAL -->
+<div id="modal" class="modal" onclick="closeModal()">
+<div>
+<img id="modalImg">
+<div id="info"></div>
+</div>
+</div>
+
+</body>
+</html>
+</body>
+</html>
